@@ -1,0 +1,61 @@
+.invite-messenger { --msg-accent:#4766ed; --msg-bg:#fff; --msg-text:#17191d; --msg-muted:#84909e; --msg-line:#edf0f3; --msg-surface:#f6f7f9; --msg-chat:#fff; --msg-bubble:#536bed; position:absolute; inset:0; z-index:10; display:flex; flex-direction:column; min-height:0; background:var(--msg-bg); color:var(--msg-text); }
+.msg-status { flex:none; display:flex; justify-content:space-between; height:31px; padding:10px 26px 4px; font-size:11px; font-weight:800; }
+.msg-appbar { display:flex; align-items:center; gap:12px; flex:none; min-height:58px; padding:7px 17px; border-bottom:1px solid var(--msg-line); }
+.msg-appbar strong { flex:1; font-size:21px; letter-spacing:-.05em; }
+.msg-appbar button { flex:none; }
+.msg-back, .msg-close { display:grid; place-items:center; width:29px; height:32px; padding:0; border:0; background:transparent; color:inherit; font:400 28px/1 Arial,sans-serif; cursor:pointer; }
+.msg-close { font-size:22px; }
+.msg-contacts-view, .msg-chat-view { display:flex; flex:1; flex-direction:column; min-height:0; }
+.msg-picker-intro { padding:22px 23px 13px; }
+.msg-picker-intro span { color:var(--msg-muted); font-size:10px; font-weight:800; letter-spacing:.12em; }
+.msg-picker-intro h2 { margin:7px 0 0; font-size:24px; line-height:1.2; letter-spacing:-.04em; }
+.msg-search { flex:none; min-height:42px; margin:0 23px 17px; padding:0 14px; border:0; border-radius:11px; background:var(--msg-surface); color:var(--msg-text); font:14px Arial,sans-serif; outline-color:var(--msg-accent); }
+.msg-contact-heading { margin:0 23px 8px; color:var(--msg-muted); font-size:12px; font-weight:750; }
+.msg-contact-list { flex:1; min-height:0; overflow:auto; padding:0 15px; }
+.msg-contact { display:flex; align-items:center; gap:11px; width:100%; min-height:76px; padding:12px 8px; border:0; border-bottom:1px solid var(--msg-line); background:transparent; color:var(--msg-text); cursor:pointer; text-align:left; }
+.msg-avatar { display:grid; place-items:center; flex:none; width:45px; height:45px; border-radius:50%; color:#fff; font-size:16px; font-weight:800; letter-spacing:-.04em; }
+.msg-contact-copy { display:grid; flex:1; min-width:0; gap:5px; }
+.msg-contact-copy strong { font-size:14px; font-weight:750; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.msg-contact-copy small { color:var(--msg-muted); font-size:12px; }
+.msg-select { display:grid; place-items:center; width:23px; height:23px; border:1.5px solid #c8d0d9; border-radius:50%; color:transparent; font-size:14px; }
+.msg-contact[aria-pressed=true] .msg-select { border-color:var(--msg-accent); background:var(--msg-accent); color:#fff; }
+.msg-empty { padding:24px 8px; color:var(--msg-muted); font-size:14px; text-align:center; }
+.msg-picker-footer { flex:none; padding:14px 23px 18px; border-top:1px solid var(--msg-line); }
+.msg-picker-footer p { margin:0 0 10px; color:var(--msg-muted); font-size:12px; }
+.msg-action { display:block; width:100%; min-height:44px; padding:10px 18px; border:0; border-radius:12px; background:var(--msg-accent); color:#fff; font:750 14px Arial,sans-serif; cursor:pointer; }
+.msg-action:disabled { opacity:.35; cursor:default; }
+.msg-peer { display:flex; align-items:center; gap:11px; flex:none; padding:12px 23px; border-bottom:1px solid var(--msg-line); }
+.msg-peer .msg-avatar { width:35px; height:35px; font-size:13px; }
+.msg-peer strong { display:block; font-size:14px; }
+.msg-peer small { display:block; margin-top:3px; color:var(--msg-muted); font-size:11px; }
+.msg-chat-area { flex:1; min-height:0; overflow:auto; padding:19px 17px; background:var(--msg-chat); }
+.msg-date { display:table; margin:0 auto 27px; padding:5px 11px; border-radius:20px; background:rgba(137,155,168,.15); color:var(--msg-muted); font-size:10px; font-weight:700; }
+.msg-chat-hint { margin:25px 0; color:var(--msg-muted); font-size:12px; text-align:center; }
+.msg-bubble { width:88%; margin-left:auto; padding:14px; border-radius:18px 18px 3px 18px; background:var(--msg-bubble); color:#fff; box-shadow:0 2px 5px rgba(20,35,53,.05); }
+.msg-bubble p { margin:0 0 11px; font-size:14px; line-height:1.5; }
+.msg-ride-link { display:flex; align-items:center; gap:10px; padding:12px; border-radius:11px; background:rgba(255,255,255,.15); color:inherit; text-decoration:none; }
+.msg-ride-mark { display:grid; place-items:center; flex:none; width:34px; height:34px; border-radius:10px; background:#fff; color:#169b98; font-size:24px; font-weight:800; }
+.msg-ride-link strong, .msg-draft-card strong { display:block; font-size:12px; }
+.msg-ride-link small, .msg-draft-card small { display:block; margin-top:4px; font-size:10px; opacity:.8; }
+.msg-delivery { margin:8px 2px 0; color:var(--msg-muted); font-size:10px; text-align:right; }
+.msg-composer { flex:none; padding:15px 17px 18px; border-top:1px solid var(--msg-line); background:var(--msg-bg); }
+.msg-draft { padding:13px; margin-bottom:11px; border:1px solid var(--msg-line); border-radius:15px; background:var(--msg-surface); }
+.msg-draft p { margin:0 0 11px; color:var(--msg-text); font-size:13px; line-height:1.5; }
+.msg-draft-card { display:flex; align-items:center; gap:10px; padding-top:10px; border-top:1px solid var(--msg-line); color:var(--msg-text); }
+.msg-sent-footer { flex:none; padding:15px 23px 18px; border-top:1px solid var(--msg-line); }
+.msg-sent-footer p { margin:0 0 12px; color:var(--msg-muted); font-size:12px; text-align:center; }
+.msg-home { display:grid; place-items:center; flex:none; height:25px; background:var(--msg-bg); }
+.msg-home::after { content:''; width:115px; height:4px; border-radius:4px; background:var(--msg-text); }
+.invite-messenger[data-app=instagram] .msg-appbar strong { font-family:Georgia,serif; font-style:italic; }
+.invite-messenger[data-app=instagram] .msg-avatar { outline:2px solid #e5588a; outline-offset:2px; }
+.invite-messenger[data-app=tiktok] { --msg-accent:#fe2c55; --msg-bg:#121212; --msg-text:#fff; --msg-muted:#a6a6ad; --msg-line:#2c2c31; --msg-surface:#232327; --msg-chat:#121212; --msg-bubble:#292a30; }
+.invite-messenger[data-app=tiktok] .msg-appbar strong { text-shadow:-1px 0 #25f4ee,1px 0 #fe2c55; }
+.invite-messenger[data-app=tiktok] .demo-reset { border-color:#45454d; background:#232327; color:#fff; }
+.invite-messenger[data-app=whatsapp] { --msg-accent:#008069; --msg-chat:#e6eee3; --msg-bubble:#d4f4c2; }
+.invite-messenger[data-app=whatsapp] .msg-status, .invite-messenger[data-app=whatsapp] .msg-appbar { background:#008069; color:#fff; border-color:transparent; }
+.invite-messenger[data-app=whatsapp] .msg-chat-area { background-image:radial-gradient(#afc7b4 1px,transparent 1px); background-size:19px 19px; }
+.invite-messenger[data-app=whatsapp] .msg-bubble { color:#173a2e; }
+.invite-messenger[data-app=telegram] { --msg-accent:#248fc4; --msg-chat:#e1edf5; --msg-bubble:#d7efcd; }
+.invite-messenger[data-app=telegram] .msg-status, .invite-messenger[data-app=telegram] .msg-appbar { background:#248fc4; color:#fff; border-color:transparent; }
+.invite-messenger[data-app=telegram] .msg-bubble { color:#20394b; }
+.invite-messenger[data-app=whatsapp] .msg-ride-link, .invite-messenger[data-app=telegram] .msg-ride-link { background:rgba(255,255,255,.6); }

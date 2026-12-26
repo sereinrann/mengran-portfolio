@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../shared/club-bar.js?v=20261217a" data-game="4"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#8b5e3c">
+<title>SUSHIRO - 郎了個郎</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{
+    width:100%;height:100%;overflow:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    user-select:none;-webkit-user-select:none;
+    touch-action:manipulation;
+  }
+  body{
+    background:#2a2522;
+    display:flex;align-items:center;justify-content:center;
+  }
+  /* ===== 手机外框 ===== */
+  #phone{
+    position:relative;
+    width:100%;height:100%;
+    max-width:430px;
+    max-height:100vh;
+    overflow:hidden;
+    background:
+      linear-gradient(180deg, #6d4c33 0%, #8b5e3c 8%, #c49a6c 14%, #e8c89a 18%, #f5deb3 22%, #f5deb3 78%, #e8c89a 82%, #c49a6c 86%, #8b5e3c 92%, #6d4c33 100%);
+    display:flex;flex-direction:column;
+  }
+  #phone::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:
+      repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(80,50,30,.06) 18px, rgba(80,50,30,.06) 20px),
+      repeating-linear-gradient(0deg, transparent, transparent 18px, rgba(80,50,30,.06) 18px, rgba(80,50,30,.06) 20px);
+  }
+  @media (min-width:520px){
+    body{background:#1a1816;}
+    #phone{
+      height:min(932px, 100vh);
+      border-radius:34px;
+      box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 10px #0f0e0d, 0 0 0 12px #2a2724;
+    }
+  }
+
+  /* ===== 顶部 ===== */
+  #topBar{
+    flex:0 0 auto;
+    padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 4px;
+    display:flex;align-items:center;gap:10px;
+    position:relative;z-index:30;
+  }
+  .topPill{
+    display:flex;align-items:center;gap:5px;
+    height:34px;padding:0 12px;border-radius:17px;
+    background:linear-gradient(#fff8e8,#f2e2c4);
+    box-shadow:0 3px 0 #c9a874, 0 5px 10px rgba(60,40,20,.25);
+    font-size:14px;font-weight:800;color:#5a3d28;
+    letter-spacing:.2px;
+  }
+  .topPill .ico{font-size:15px;line-height:1;}
+  .spacer{flex:1;}
+  .iconbtn{
+    width:34px;height:34px;border-radius:17px;border:none;
+    background:linear-gradient(#fff8e8,#f2e2c4);color:#5a3d28;
+    box-shadow:0 3px 0 #c9a874;
+    font-size:15px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:transform .08s;
+  }
+  .iconbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #c9a874;}
+
+  /* 秤装饰 */
+  #scaleDeco{
+    position:absolute;top:calc(env(safe-area-inset-top,0px) + 46px);left:50%;transform:translateX(-50%);
+    width:160px;height:90px;z-index:5;pointer-events:none;
+    opacity:.85;
+  }
+
+  /* ===== 舞台 ===== */
+  #stage{
+    flex:1 1 auto;position:relative;
+    overflow:hidden;
+    margin:40px 10px 0;
+  }
+  #basket{
+    position:absolute;inset:0;
+    border-radius:18px;
+    /* 暖棕深色竹筐底：顶部暖光 + 深棕渐变 */
+    background:
+      radial-gradient(ellipse at 50% -5%, rgba(255,205,130,.10), transparent 58%),
+      linear-gradient(160deg, #3b342c 0%, #28231e 42%, #191613 100%);
+    box-shadow:
+      inset 0 0 0 7px #4d4339,
+      inset 0 0 0 9px #241f1a,
+      inset 0 0 0 12px rgba(120,100,75,.25),
+      inset 0 10px 26px rgba(0,0,0,.65),
+      inset 0 -8px 20px rgba(0,0,0,.5),
+      0 10px 0 #14110f, 0 22px 34px rgba(0,0,0,.4);
+    overflow:hidden;
+  }
+  /* 寿司竹帘（巻き簾）：纵向竹条 + 两道绑绳 */
+  #basket::before{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(0deg, transparent 30%, rgba(30,22,14,.5) 30%, rgba(150,120,75,.22) 31%, rgba(30,22,14,.5) 32%, transparent 32%),
+      linear-gradient(0deg, transparent 68%, rgba(30,22,14,.5) 68%, rgba(150,120,75,.22) 69%, rgba(30,22,14,.5) 70%, transparent 70%),
+      repeating-linear-gradient(90deg,
+        rgba(0,0,0,.30) 0px,
+        rgba(0,0,0,.30) 1px,
+        rgba(255,228,180,.055) 3px,
+        rgba(255,228,180,.09) 5px,
+        rgba(0,0,0,.30) 12px,
+        rgba(0,0,0,.30) 13px);
+    pointer-events:none;
+  }
+  /* 顶部暖光 + 四周暗角，营造居酒屋氛围 */
+  #basket::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% -8%, rgba(255,198,110,.20), transparent 62%),
+      radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.34) 100%);
+    pointer-events:none;
+  }
+  #board{position:absolute;inset:0;}
+
+  /* 寿司卡牌 */
+  .card{
+    position:absolute;
+    border-radius:14px;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), transparent 55%),
+               linear-gradient(145deg, #fdfbf7, #e8e0d5);
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.35),
+      0 3px 0 #b8afa3,
+      0 6px 10px rgba(30,20,10,.35);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    will-change:transform;
+    transition:filter .15s;
+  }
+  .card svg{width:86%;height:86%;display:block;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15));}
+  .card.locked{filter:brightness(.70) saturate(.80);}
+  .card .veil{position:absolute;inset:0;background:rgba(15,10,5,.35);border-radius:14px;opacity:0;transition:opacity .15s;}
+  .card.locked .veil{opacity:1;}
+  .card.tapped{animation:pop .18s ease;}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(.92)}100%{transform:scale(1)}}
+
+  /* ===== 槽位 ===== */
+  #trayWrap{
+    flex:0 0 auto;
+    padding:0 12px calc(env(safe-area-inset-bottom,0px) + 8px);
+    position:relative;z-index:25;
+  }
+  #tray{
+    position:relative;
+    display:flex;gap:5px;
+    padding:7px;border-radius:16px;
+    background:linear-gradient(#f5e6cc,#e0c8a4);
+    box-shadow:0 0 0 3px #bfa07a, 0 6px 0 #9c7b55, 0 12px 22px rgba(40,25,10,.35);
+  }
+  .slot{
+    flex:1 1 0;aspect-ratio:1/1;
+    border-radius:10px;
+    background:#cbb390;
+    box-shadow:inset 0 2px 5px rgba(60,40,20,.25);
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .slot svg{width:86%;height:86%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15));}
+  .slot .tile{
+    position:absolute;inset:0;border-radius:10px;
+    background:linear-gradient(145deg, #fdfbf7, #e8e0d5);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 1px rgba(255,255,255,.35), 0 3px 0 #b8afa3;
+    animation:tileIn .16s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes tileIn{from{transform:scale(.6);opacity:.2}to{transform:scale(1);opacity:1}}
+  .slot .tile.clearing{animation:tileOut .26s ease forwards;}
+  @keyframes tileOut{to{transform:scale(.2) rotate(18deg);opacity:0}}
+
+  /* ===== 道具栏 ===== */
+  #tools{
+    display:flex;justify-content:center;gap:10px;
+    margin-top:8px;
+  }
+  .tool{
+    position:relative;
+    min-width:82px;height:46px;padding:0 8px;
+    border:none;border-radius:12px;
+    background:linear-gradient(#f8e9a0,#e6c86a);
+    box-shadow:0 0 0 2px #c9a84a, 0 4px 0 #a8883a, 0 6px 12px rgba(60,40,10,.22);
+    font-size:12px;font-weight:800;color:#5a3d18;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    cursor:pointer;transition:transform .08s;
+  }
+  .tool:active{transform:translateY(2px);box-shadow:0 0 0 2px #c9a84a, 0 2px 0 #a8883a;}
+  .tool .icon{font-size:18px;line-height:1;}
+  .tool .badge{
+    position:absolute;top:-5px;right:-5px;
+    min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+    background:#e84a4a;color:#fff;font-size:11px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 4px rgba(160,40,40,.4);
+  }
+  .tool.disabled{filter:grayscale(.85) brightness(.95);opacity:.65;}
+
+  /* ===== 飞行块 ===== */
+  #flyLayer{position:absolute;inset:0;pointer-events:none;z-index:60;}
+  .flyer{
+    position:absolute;border-radius:12px;
+    background:linear-gradient(145deg, #fdfbf7, #e8e0d5);
+    box-shadow:0 0 0 1px rgba(255,255,255,.35), 0 3px 0 #b8afa3, 0 10px 18px rgba(30,20,10,.35);
+    display:flex;align-items:center;justify-content:center;
+    will-change:transform,opacity;
+  }
+  .flyer svg{width:86%;height:86%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15));}
+
+  /* ===== 弹窗 ===== */
+  .overlay{
+    position:absolute;inset:0;z-index:100;
+    background:rgba(20,15,10,.55);
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    opacity:0;pointer-events:none;transition:opacity .22s;
+  }
+  .overlay.show{opacity:1;pointer-events:auto;}
+  .panel{
+    width:100%;max-width:310px;
+    border-radius:22px;
+    background:linear-gradient(#fff8e8,#f2e2c4);
+    box-shadow:0 0 0 4px rgba(255,255,255,.3), 0 20px 50px rgba(20,15,10,.5);
+    padding:22px 20px 20px;
+    text-align:center;
+    transform:scale(.86) translateY(10px);
+    transition:transform .26s cubic-bezier(.34,1.4,.64,1);
+  }
+  .overlay.show .panel{transform:scale(1) translateY(0);}
+  .panel h2{font-size:25px;color:#5a3d28;margin-bottom:4px;letter-spacing:1px;}
+  .panel p{font-size:13.5px;color:#8c7356;line-height:1.6;margin-bottom:16px;}
+  .panel .gooseBig{width:96px;height:96px;margin:0 auto 8px;display:block;}
+  .btn{
+    display:block;width:100%;height:48px;border:none;border-radius:24px;
+    font-size:16.5px;font-weight:800;letter-spacing:1px;color:#fff;
+    background:linear-gradient(#7ed957,#4caf2e);
+    box-shadow:0 5px 0 #3a8a22, 0 10px 18px rgba(40,100,20,.35);
+    cursor:pointer;transition:transform .08s;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #3a8a22;}
+  .btn.ghost{
+    margin-top:9px;
+    background:linear-gradient(#f8e9a0,#e6c86a);color:#5a3d18;
+    box-shadow:0 5px 0 #c9a84a;
+    font-size:14.5px;
+  }
+  .btn.ghost:active{box-shadow:0 2px 0 #c9a84a;}
+  .statRow{display:flex;justify-content:center;gap:18px;margin-bottom:16px;}
+  .stat{font-size:12px;color:#8c7356;}
+  .stat b{display:block;font-size:19px;color:#5a3d28;margin-top:2px;}
+
+  /* 开始页 */
+  #start .panel{max-width:330px;}
+  .title{
+    font-size:40px;font-weight:900;color:#5a3d28;letter-spacing:3px;
+    text-shadow:0 3px 0 #e6c8a0, 0 5px 0 rgba(90,60,30,.25);
+    margin-bottom:2px;
+  }
+  .subtitle{font-size:13px;color:#8c7356;letter-spacing:2px;margin-bottom:14px;}
+
+  /* toast */
+  #toast{
+    position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.9);
+    background:rgba(50,35,20,.9);color:#fff;
+    font-size:14px;font-weight:700;padding:9px 18px;border-radius:18px;
+    z-index:120;opacity:0;pointer-events:none;transition:all .2s;
+    white-space:nowrap;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+
+  /* 连击飘字 */
+  .floaty{
+    position:absolute;z-index:70;pointer-events:none;
+    font-size:20px;font-weight:900;color:#ff9a3c;
+    text-shadow:0 2px 0 #fff,0 0 12px rgba(255,160,80,.8);
+    animation:floatUp .9s ease-out forwards;
+  }
+  @keyframes floatUp{
+    0%{transform:translate(-50%,-50%) scale(.5);opacity:0}
+    30%{transform:translate(-50%,-70%) scale(1.15);opacity:1}
+    100%{transform:translate(-50%,-160%) scale(1);opacity:0}
+  }
+
+  /* 通关星星 */
+  .spark{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:65;}
+
+  /* ===== 羊了個羊式規整疊放 ===== */
+  .card{
+    border-radius:10px;
+    background:linear-gradient(160deg,#fffdf8,#f3eadb);
+    border:2px solid #5b3a29;
+    box-shadow:0 3px 0 #c9b496, 0 5px 8px rgba(40,25,10,.22);
+    transition:filter .12s, opacity .2s;
+  }
+  .card svg{width:92%;height:92%;filter:none;}
+  /* 被壓住的牌：底色變灰、圖案變淡（文字保留），只讓能點的牌跳出來 */
+  .card.locked{filter:none;background:#cdbfa8;box-shadow:0 2px 0 #a8977c;}
+  .card.locked svg image{opacity:.4;filter:grayscale(.6);}
+  .card.locked svg text{fill:#5b4636;}
+  .card .veil{display:none;}
+  .card.shake{animation:shake .22s ease;}
+  @keyframes shake{0%,100%{translate:0}25%{translate:-3px 0}75%{translate:3px 0}}
+  #flyLayer{position:absolute;inset:0;pointer-events:none;z-index:60;}
+  .flyer{border:2px solid #5b3a29;border-radius:10px;}
+  .slot .tile{border:2px solid #5b3a29;}
+  .slot .tile svg{width:92%;height:92%;}
+  #holdRow{
+    height:46px;margin:0 0 6px;
+    display:none;justify-content:center;align-items:center;gap:6px;
+    border-radius:12px;border:2px dashed rgba(91,58,41,.28);
+    position:relative;
+  }
+  #holdRow.has{display:flex;}
+  #holdRow .hold{
+    width:42px;height:42px;border-radius:9px;border:2px solid #5b3a29;
+    background:linear-gradient(160deg,#fffdf8,#f3eadb);
+    box-shadow:0 3px 0 #c9b496;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    animation:tileIn .16s cubic-bezier(.34,1.56,.64,1);
+  }
+  #holdRow .hold svg{width:92%;height:92%;}
+  #tools{gap:7px;margin-top:6px;}
+  .tool{height:40px;}
+  body.sr-hcx #phone #stage{margin-top:6px;}
+  #scaleDeco{display:none;}
+  #topBar{padding-top:6px;padding-bottom:2px;}
+  .topPill,.iconbtn{height:30px;}
+  .iconbtn{width:30px;}
+  .tool{flex:1 1 0;min-width:0;max-width:88px;font-size:12px;}
+  .gooseBig svg{width:100%;height:100%;display:block;}
+  .card .pcount{position:absolute;top:-7px;right:-7px;min-width:22px;height:20px;padding:0 5px;border-radius:10px;
+    background:#c8201f;color:#fff;font-size:12px;font-weight:900;line-height:16px;text-align:center;border:2px solid #fff;
+    box-shadow:0 1px 3px rgba(0,0,0,.3);pointer-events:none;}
+  .card{overflow:visible;}
+  #btnContinue{display:none;}
+  #btnContinue.show{display:block;}
+</style>
+<link rel="stylesheet" href="../shared/sushiro-theme.css?v=10">
+</head>
+<body class="sr-hcx">
+<div id="phone">
+  <header class="sr-header"><span class="sr-logo"><img src="../shared/logo.png" alt="Sushiro 壽司郎"></span><span class="sr-tag">壽司郎小遊戲</span></header>
+  <div id="topBar">
+    <div class="topPill" id="levelPill"><span class="ico">🎯</span><span id="levelTxt">第 1 關</span></div>
+    <div class="topPill"><span class="ico">🍣</span><span id="leftTxt">0</span></div>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="btnSound" title="音效">🔊</button>
+    <button class="iconbtn" id="btnRestart" title="重新開始">↻</button>
+  </div>
+
+  <div id="stage">
+    <div id="basket">
+      
+      <div id="board"></div>
+    </div>
+  </div>
+
+  <div id="trayWrap">
+    <div id="holdRow"></div>
+    <div id="tray"></div>
+    <div id="tools">
+      <button class="tool" id="toolMove"><span class="icon">📤</span>移出三個<span class="badge" id="moveCount">1</span></button>
+      <button class="tool" id="toolUndo"><span class="icon">↩</span>撤回<span class="badge" id="undoCount">1</span></button>
+      <button class="tool" id="toolShuffle"><span class="icon">🌀</span>打亂<span class="badge" id="shuffleCount">1</span></button>
+      <button class="tool" id="toolAdd"><span class="icon">➕</span>加一格<span class="badge" id="addCount">1</span></button>
+    </div>
+  </div>
+
+  <div id="flyLayer"></div>
+  <div id="toast"></div>
+
+  <div class="overlay show" id="start">
+    <div class="panel">
+      <div class="gooseBig" id="startGoose"></div>
+      <div class="title">郎了個郎</div>
+      <div class="subtitle">三個一樣就消除</div>
+      <p>點沒被壓住的壽司放進托盤，<br>托盤裡任意 3 個一樣就消除；托盤塞滿就輸了。<br>共 5 關，一關比一關難，記得善用道具！</p>
+      <button class="btn" id="btnStart">開始遊戲</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="lose">
+    <div class="panel">
+      <div class="gooseBig" id="loseGoose"></div>
+      <h2>托盤滿了！</h2>
+      <p id="loseTip">壽司堆太多了，再試一次吧！</p>
+      <div class="statRow">
+        <div class="stat">剩餘<b id="loseLeft">0</b></div>
+        <div class="stat">已消除<b id="loseCleared">0</b></div>
+      </div>
+      <button class="btn" id="btnContinue">用道具繼續</button>
+      <button class="btn ghost" id="btnRetry">再玩一次</button>
+      <button class="btn ghost" id="btnHomeLose">回到開始</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="win">
+    <div class="panel">
+      <div class="gooseBig" id="winGoose"></div>
+      <h2>過關！</h2>
+      <p id="winTip">壽司全部收完，太厲害了！</p>
+      <div class="statRow">
+        <div class="stat">關卡<b id="winLevel">1</b></div>
+        <div class="stat">用時<b id="winTime">0s</b></div>
+      </div>
+      <button class="btn" id="btnNext">下一關</button>
+      <button class="btn ghost" id="btnHomeWin">回到開始</button>
+    </div>
+  </div>
+</div>
+<script src="../shared/lang-match-art.js?v=food-10"></script>
+<script>
+/* =========================================================
+   郎了個郎 — 羊了個羊式規整疊放
+   - 牌以「半張牌」為網格單位，層與層錯開半格，整齊對稱
+   - 托盤：同款自動排在一起，任意 3 個一樣即消除（不需連續）
+   - 關卡反向構造：沿一條隨機拆牌順序分配牌型，保證 7 格托盤一定有解
+   ========================================================= */
+const TILE = id => window.langMatchTile(id);
+const ALL_TYPES = window.langMatchIds.slice();
+const EASY_TYPES = ['salmon','tamago','ebi'];
+const MAX_LEVEL = 5;   // 共五關
+
+/* ---------- 音效 ---------- */
+const Sound = (()=>{
+  let ctx=null, on=true;
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(ctx&&ctx.state==='suspended')ctx.resume(); return ctx; }
+  function beep(freq, dur=0.08, type='sine', vol=0.16, delay=0){
+    if(!on) return; const c=ac(); if(!c) return;
+    const t0=c.currentTime+delay, o=c.createOscillator(), g=c.createGain();
+    o.type=type; o.frequency.setValueAtTime(freq,t0);
+    g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(vol,t0+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0+dur+0.02);
+  }
+  return {
+    pick(){ beep(620,0.06,'triangle',0.13); beep(880,0.05,'sine',0.08,0.02); },
+    match(){ beep(700,0.09,'sine',0.14); beep(920,0.09,'sine',0.14,0.07); beep(1180,0.13,'sine',0.14,0.14); },
+    fail(){ beep(300,0.13,'sawtooth',0.11); beep(200,0.2,'sawtooth',0.1,0.1); },
+    win(){ [523,659,784,1047].forEach((f,i)=>beep(f,0.16,'sine',0.15,i*0.1)); },
+    tap(){ beep(420,0.04,'sine',0.08); },
+    tool(){ beep(520,0.07,'triangle',0.12); beep(780,0.09,'triangle',0.1,0.06); },
+    toggle(v){ on=v; if(v) ac(); return on; },
+    get on(){ return on; }
+  };
+})();
+function vibrate(p){ try{ if (navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+
+/* ---------- 工具函數 ---------- */
+const rand = n => Math.floor(Math.random()*n);
+function shuffleArr(a){ for (let i=a.length-1;i>0;i--){ const j=rand(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ---------- 關卡難度 ----------
+   第 1 關：3 種、2 層、約 20 張，熱身。
+   第 2 關起：14+ 種、十幾層、200+ 張，再加左右兩疊「牌堆」；
+   出題時讓托盤長期處在 6 格的高壓狀態，只有找對順序才過得了。 */
+function levelCfg(L){
+  /* 共 5 關，難度一關一關往上加（第 2 關有點挑戰但不會太難）
+     kinds：種類數　piles：每邊牌堆張數　cap/pNew：出題時托盤壓力 */
+  const T = {
+    1: { kinds:3,  main:21, piles:0,  layers:3,  cap:4, pNew:0.25 },
+    2: { kinds:7,  main:57, piles:6,  layers:14, cap:4, pNew:0.30 },
+    3: { kinds:8,  main:57, piles:8,  layers:14, cap:4, pNew:0.36 },
+    4: { kinds:9,  main:57, piles:10, layers:15, cap:4, pNew:0.40 },
+    5: { kinds:10, main:57, piles:12, layers:16, cap:4, pNew:0.45 },
+  };
+  return Object.assign({}, T[Math.min(Math.max(L,1),5)]);
+}
+
+/* ---------- 每層的對稱圖案 ----------
+   C×R 為該層可放的格數（偏移半格的層少一行/一列），全部左右對稱。 */
+const half = (i,C) => Math.abs(2*i-(C-1)) >> 1;   // 距中心的格數（對稱）
+const PATTERNS = [
+  /* 實心矩形 */ (C,R)=>{ const a=rand(2), b=rand(2); return (i,j)=> i>=a && i<C-a && j>=b && j<R-b; },
+  /* 外框 */     (C,R)=>{ const a=rand(2), b=rand(2); return (i,j)=> i>=a&&i<C-a&&j>=b&&j<R-b && (i===a||i===C-1-a||j===b||j===R-1-b); },
+  /* 菱形 */     (C,R)=>{ const d=0.9+Math.random()*0.5; return (i,j)=> Math.abs(i-(C-1)/2)/(C/2)+Math.abs(j-(R-1)/2)/(R/2) <= d; },
+  /* 棋盤格 */   (C,R)=>{ const p=rand(2); return (i,j)=> (half(i,C)+half(j,R)+p)%2===0; },
+  /* 直條 */     (C,R)=>{ const p=rand(2), b=rand(2); return (i,j)=> (half(i,C)+p)%2===0 && j>=b && j<R-b; },
+  /* 橫條 */     (C,R)=>{ const p=rand(2), a=rand(2); return (i,j)=> (half(j,R)+p)%2===0 && i>=a && i<C-a; },
+  /* 十字 */     (C,R)=>{ const w=1+rand(2); return (i,j)=> half(i,C)<w || half(j,R)<w; },
+  /* 四角 */     (C,R)=>{ const s=2+rand(2); return (i,j)=> (i<s||i>=C-s) && (j<s||j>=R-s); },
+  /* 隨機對稱 */ (C,R)=>{ const m={}; const dens=0.45+Math.random()*0.3;
+                   return (i,j)=>{ const key=Math.min(i,C-1-i)+','+j; if(!(key in m)) m[key]=Math.random()<dens; return m[key]; }; },
+];
+const OFFSETS = [[0,0],[1,1],[0,1],[1,0]];
+
+/* 產生所有牌的位置：x,y 以「張」為單位；主牌區 7×7，牌堆在下方 */
+const gridSize = level => level === 1 ? 7 : 6;
+/* 牌堆放兩側還是下方：哪種能讓牌更大就用哪種 */
+function pickSidePiles(level, w, h){
+  const G = gridSize(level);
+  const side = Math.min(w/(G+2.3), h/G), bottom = Math.min(w/G, h/(G+1.35));
+  return side > bottom;
+}
+function makeLayout(cfg, level, sidePiles){
+  const G = gridSize(level);
+  /* 1) 羊了個羊式自然堆疊：由上往下一層層放
+        - 位置以 1/4 張為單位，每層一個隨機形狀（圓、環、菱形、X、橢圓、雙團…），牌散落在形狀內
+        - 大多左右對稱，看起來不亂
+        - 每張牌至少露出 1/4（4 個小格），看到的就是全部，不會點掉一張後冒出一堆 */
+  const Q = 4, q = v => Math.round(v*Q)/Q;
+  const mid = (G-1)/2;
+  const SHAPES = [
+    ()=>{ const r=1.6+Math.random()*1.3; return (x,y)=> Math.hypot(x-mid,y-mid) <= r; },
+    ()=>{ const r1=1+Math.random()*.6, r2=r1+1.2; return (x,y)=>{ const d=Math.hypot(x-mid,y-mid); return d>=r1 && d<=r2; }; },
+    ()=>{ const r=1.8+Math.random()*1.2; return (x,y)=> Math.abs(x-mid)+Math.abs(y-mid) <= r; },
+    ()=>(x,y)=> Math.abs(Math.abs(x-mid)-Math.abs(y-mid)) <= 0.8,
+    ()=>{ const a=1.5+Math.random()*1.2, b=2.6-a*0.4; return (x,y)=> ((x-mid)/(a+0.6))**2+((y-mid)/b)**2 <= 1; },
+    ()=>{ const a=1.2+Math.random()*.6; return (x,y)=> Math.min(Math.hypot(x-mid+a,y-mid), Math.hypot(x-mid-a,y-mid)) <= 1.3; },
+    ()=>{ const w=.6+Math.random()*.6; return (x,y)=> Math.abs(y-mid) <= w || Math.abs(x-mid) <= w; },
+  ];
+  const seen = new Set();
+  const subcells = s => { const out=[]; for (let a=0;a<Q;a++) for (let b=0;b<Q;b++) out.push((Math.round(s.x*Q)+a)+','+(Math.round(s.y*Q)+b)); return out; };
+  const visibleEnough = s => subcells(s).filter(k=>!seen.has(k)).length >= 4;
+  const gen = [];
+  let count = 0;
+  const goal = cfg.main;
+  if (level === 1){
+    /* 第 1 關：小花形（上：十字 4 張、中：錯開半格 2×2、下：菱形 13 張） */
+    const c0 = Math.round(mid);
+    gen.push([[0,-1],[-1,0],[1,0],[0,1]].map(([dx,dy])=>({x:c0+dx, y:c0+dy})));
+    gen.push([[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]].map(([dx,dy])=>({x:c0+dx, y:c0+dy})));
+    const base = [];
+    for (let dy=-2; dy<=2; dy++) for (let dx=-2; dx<=2; dx++) if (Math.abs(dx)+Math.abs(dy)<=2) base.push({x:c0+dx, y:c0+dy});
+    gen.push(base);
+    gen.forEach(ly=>ly.forEach(c=>{ c.x -= c0-mid; c.y -= c0-mid; }));
+    count = 21;
+  }
+  for (let n=0; level>1 && n<cfg.layers*3 && gen.length<cfg.layers && count<goal; n++){
+    /* 每層：整齊對齊成行列、填滿一個形狀、左右嚴格對稱；層與層錯開 1/4 或 1/2 張 */
+    const inShape = SHAPES[rand(SHAPES.length)]();
+    const ox = [0, .5][rand(2)], oy = [0, .25, .5, .75][rand(4)];
+    const layer = [];
+    const fits = c => c.x>=-0.01 && c.y>=-0.01 && c.x<=G-0.99 && c.y<=G-0.99 && inShape(c.x,c.y) && visibleEnough(c);
+    const pairs = [];
+    for (let y=oy; y<=G-1; y+=1) for (let x=ox; x<=mid+0.01; x+=1){
+      const a = {x, y}, b = {x:G-1-x, y};
+      if (!fits(a)) continue;
+      if (Math.abs(b.x-a.x) < 0.01) pairs.push([a]);
+      else if (fits(b)) pairs.push([a,b]);
+    }
+    if (pairs.length < 2) continue;
+    // 張數超過所需時，從離中心最遠的拿掉，形狀仍然對稱
+    pairs.sort((p,q)=> Math.hypot(p[0].x-mid,p[0].y-mid) - Math.hypot(q[0].x-mid,q[0].y-mid));
+    const layerMax = 6 + rand(9);   // 每層 6~14 張，從中心往外取，保持小而完整的形狀
+    for (const pr of pairs){ if (count + layer.length + pr.length > goal || layer.length + pr.length > layerMax) break; layer.push(...pr); }
+    if (!layer.length) break;
+    layer.forEach(c=>subcells(c).forEach(k=>seen.add(k)));
+    gen.push(layer); count += layer.length;
+  }
+  const slots = [];
+  gen.forEach((ly, idx)=> ly.forEach(c=>{ c.layer = gen.length-1-idx; slots.push(c); }));
+
+  /* 3) 張數補齊：第 1 關沒有牌堆，從最上層拿掉多出來的；之後的關卡用牌堆補成 3 的倍數 */
+  if (!cfg.piles){
+    while (slots.length % 3){
+      const top = Math.max(...slots.map(c=>c.layer));
+      slots.splice(slots.findIndex(c=>c.layer===top), 1);
+    }
+    return slots;
+  }
+  let P = cfg.piles*2;
+  while ((slots.length + P) % 3) P++;
+  const nL = Math.ceil(P/2), nR = P - nL;
+  const pile = (n, side) => {
+    const span = sidePiles ? G-1 : G/2 - 1.15;               // 一疊最多能攤開多長
+    const step = n > 1 ? Math.min(0.12, span/(n-1)) : 0;
+    for (let k=0;k<n;k++){
+      if (sidePiles){
+        const y0 = (G - 1 - (n-1)*step) / 2;
+        slots.push({ x: side==='L' ? -1.15 : G+0.15, y:y0+k*step, layer:100+k, pile:side });
+      } else {
+        slots.push({ x: side==='L' ? k*step : G-1-k*step, y:G+0.35, layer:100+k, pile:side });
+      }
+    }
+  };
+  pile(nL,'L'); pile(nR,'R');
+  return slots;
+}
+
+/* 遮擋：上層且有重疊（半格錯開 → 重疊面積 > 0） */
+function overlaps(a,b){
+  const ox = Math.min(a.x+1,b.x+1) - Math.max(a.x,b.x);
+  const oy = Math.min(a.y+1,b.y+1) - Math.max(a.y,b.y);
+  return ox > 0.01 && oy > 0.01;
+}
+function linkCovers(cards){
+  cards.forEach(c=>{ c.above = []; });
+  for (const a of cards) for (const b of cards){
+    if (b.layer > a.layer && overlaps(a,b)) a.above.push(b);
+  }
+}
+
+/* 反向構造：隨機拆牌順序 + 模擬托盤分配牌型 → 必有解 */
+function assignTypes(cards, cfg, pool){
+  cards.forEach(c=>{ c._gone = false; });
+  const order = [];
+  for (let n=0;n<cards.length;n++){
+    const free = cards.filter(c=>!c._gone && c.above.every(o=>o._gone));
+    const pick = free[rand(free.length)];
+    pick._gone = true; order.push(pick);
+  }
+  const tray = new Map(); let size = 0;
+  order.forEach((card, idx)=>{
+    const R = order.length - idx;
+    let need = 0; tray.forEach(v=>{ need += 3-v; });
+    // 不消除的一步之後，托盤最多 cap 張；而且到 cap 時必須已有一組「差一張」可以消，否則會卡死
+    const safeAfter = (n, pairs) => n < cfg.cap || (n === cfg.cap && pairs > 0);
+    const pairs = [...tray.values()].filter(v=>v===2).length;
+    const canNew = R-1 >= need+2 && safeAfter(size+1, pairs) && tray.size < pool.length;
+    const ones = [...tray.keys()].filter(t=>tray.get(t)===1 && safeAfter(size+1, pairs+1));
+    const twos = [...tray.keys()].filter(t=>tray.get(t)===2);
+    let type;
+    if (canNew && (size === 0 || Math.random() < cfg.pNew)){
+      const choices = pool.filter(t=>!tray.has(t));
+      type = choices[rand(choices.length)];
+    } else {
+      const opts = ones.concat(twos);
+      type = opts[rand(opts.length)];
+    }
+    card.type = type; card.ord = idx;   // ord：保證可解的一條拆牌順序（除錯用）
+    const v = (tray.get(type)||0) + 1; size++;
+    if (v === 3){ tray.delete(type); size -= 3; } else tray.set(type, v);
+  });
+  cards.forEach(c=>{ delete c._gone; });
+}
+
+/* =========================================================
+   遊戲狀態
+   ========================================================= */
+const Game = {
+  level:1, slotMax:7, cards:[], tray:[], hold:[], history:[],
+  cleared:0, busy:false, stuck:false, startTime:0,
+  tools:{ move:1, undo:1, shuffle:1, add:1 },
+};
+let uid = 0;
+
+const boardEl = document.getElementById('board');
+const stageEl = document.getElementById('stage');
+const trayEl  = document.getElementById('tray');
+const holdEl  = document.getElementById('holdRow');
+const flyLayer= document.getElementById('flyLayer');
+const phoneEl = document.getElementById('phone');
+
+function startLevel(level){
+  Game.level = level;
+  Game.busy = false; Game.stuck = false;
+  Game.tray = []; Game.hold = []; Game.history = [];
+  Game.cleared = 0;
+  Game.slotMax = 7;
+  Game.tools = { move:1, undo:1, shuffle:1, add:1 };
+  Game.startTime = Date.now();
+
+  const cfg = levelCfg(level);
+  const pool = level === 1 ? EASY_TYPES.slice() : shuffleArr(ALL_TYPES.slice()).slice(0, cfg.kinds);
+  const sr = stageEl.getBoundingClientRect();
+  const cards = makeLayout(cfg, level, pickSidePiles(level, sr.width, sr.height)).map(s=>({ id:'c'+(uid++), x:s.x, y:s.y, layer:s.layer, pile:s.pile, state:'board' }));
+  linkCovers(cards);
+  assignTypes(cards, cfg, pool);
+  Game.cards = cards;
+  Game.bounds = {
+    minX: Math.min(...cards.map(c=>c.x)), maxX: Math.max(...cards.map(c=>c.x)) + 1,
+    minY: Math.min(...cards.map(c=>c.y)), maxY: Math.max(...cards.map(c=>c.y)) + 1,
+  };
+
+  boardEl.innerHTML = '';
+  cards.forEach(card=>{
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.style.zIndex = 10 + card.layer;
+    el.innerHTML = TILE(card.type);
+    el.addEventListener('pointerdown', e=>{ e.preventDefault(); onCardTap(card); });
+    card.el = el;
+    boardEl.appendChild(el);
+  });
+  layoutBoard();
+  renderTray(); renderHold();
+  refreshBoard();
+  updateHUD();
+}
+
+/* 依舞台大小計算牌的像素尺寸，置中 */
+function layoutBoard(){
+  const r = stageEl.getBoundingClientRect();
+  const pad = 6;
+  // 依牌堆「實際」範圍縮放，而不是固定 7×7，牌才會夠大
+  const b = Game.bounds;
+  const bw = b.maxX - b.minX, bh = b.maxY - b.minY;
+  const S = Math.floor(Math.min((r.width-pad*2)/bw, (r.height-pad*2)/bh, 96));
+  const ox = (r.width - bw*S)/2 - b.minX*S, oy = (r.height - bh*S)/2 - b.minY*S;
+  const inset = Math.max(1, Math.round(S*0.03));
+  Game.cards.forEach(c=>{
+    const el = c.el; if (!el) return;
+    el.style.left = (ox + c.x*S + inset)+'px';
+    el.style.top  = (oy + c.y*S + inset)+'px';
+    el.style.width = el.style.height = (S - inset*2)+'px';
+  });
+}
+
+const isFree = c => c.state === 'board' && c.above.every(o=>o.state !== 'board');
+
+function refreshBoard(){
+  for (const c of Game.cards){
+    if (c.state !== 'board'){ c.el.style.display = 'none'; continue; }
+    c.el.style.display = '';
+    c.el.classList.toggle('locked', !isFree(c));
+  }
+  /* 牌堆最上面那張顯示剩幾張 */
+  for (const side of ['L','R']){
+    const left = Game.cards.filter(c=>c.pile===side && c.state==='board');
+    Game.cards.filter(c=>c.pile===side).forEach(c=>{ const b=c.el.querySelector('.pcount'); if (b) b.remove(); });
+    if (!left.length) continue;
+    const top = left.reduce((a,b)=>b.layer>a.layer?b:a);
+    const b = document.createElement('span');
+    b.className = 'pcount'; b.textContent = '×'+left.length;
+    top.el.appendChild(b);
+  }
+}
+
+function renderTray(animIdx=-1){
+  trayEl.innerHTML = '';
+  for (let i=0;i<Game.slotMax;i++){
+    const s = document.createElement('div');
+    s.className = 'slot';
+    const c = Game.tray[i];
+    if (c){
+      const t = document.createElement('div');
+      t.className = 'tile';
+      if (i !== animIdx) t.style.animation = 'none';
+      t.innerHTML = TILE(c.type);
+      c.tileEl = t;
+      s.appendChild(t);
+    }
+    trayEl.appendChild(s);
+  }
+}
+
+function renderHold(){
+  holdEl.innerHTML = '';
+  holdEl.classList.toggle('has', Game.hold.length > 0);
+  Game.hold.forEach(c=>{
+    const h = document.createElement('div');
+    h.className = 'hold';
+    h.innerHTML = TILE(c.type);
+    h.addEventListener('pointerdown', e=>{ e.preventDefault(); pickCard(c, 'hold', h); });
+    c.holdEl = h;
+    holdEl.appendChild(h);
+  });
+}
+
+function updateHUD(){
+  const left = Game.cards.filter(c=>c.state !== 'gone').length;
+  document.getElementById('leftTxt').textContent = left;
+  document.getElementById('levelTxt').textContent = '第 '+Game.level+'/'+MAX_LEVEL+' 關';
+  const T = Game.tools;
+  [['move','toolMove','moveCount'],['undo','toolUndo','undoCount'],['shuffle','toolShuffle','shuffleCount'],['add','toolAdd','addCount']]
+    .forEach(([k,btn,badge])=>{
+      document.getElementById(badge).textContent = T[k];
+      document.getElementById(btn).classList.toggle('disabled', T[k] <= 0);
+    });
+}
+
+/* =========================================================
+   點牌 → 飛入托盤（插在同款旁邊）→ 任意 3 個同款即消除
+   ========================================================= */
+function onCardTap(card){
+  if (Game.busy || card.state !== 'board') return;
+  if (!isFree(card)){
+    card.el.classList.remove('shake'); void card.el.offsetWidth; card.el.classList.add('shake');
+    Sound.tap(); vibrate(8); return;
+  }
+  pickCard(card, 'board', card.el);
+}
+
+function pickCard(card, from, srcEl){
+  if (Game.busy) return;
+  if (Game.tray.length >= Game.slotMax){ toast('托盤滿了，用道具吧！'); return; }
+  Game.busy = true;
+  Sound.pick(); vibrate(10);
+
+  // 插入位置：最後一個同款的後面，否則放最後
+  let idx = Game.tray.length;
+  for (let i=Game.tray.length-1;i>=0;i--) if (Game.tray[i].type === card.type){ idx = i+1; break; }
+
+  const pr = phoneEl.getBoundingClientRect();
+  const sr = srcEl.getBoundingClientRect();
+  const tr = trayEl.children[idx].getBoundingClientRect();
+
+  const holdIdx = Game.hold.indexOf(card);
+  Game.history.push({ card, from, holdIdx });
+  if (from === 'hold'){ Game.hold.splice(holdIdx,1); renderHold(); }
+  card.state = 'tray';
+  refreshBoard();
+
+  const flyer = document.createElement('div');
+  flyer.className = 'flyer';
+  flyer.style.left = (sr.left-pr.left)+'px'; flyer.style.top = (sr.top-pr.top)+'px';
+  flyer.style.width = sr.width+'px'; flyer.style.height = sr.height+'px';
+  flyer.innerHTML = TILE(card.type);
+  flyLayer.appendChild(flyer);
+  const dx = tr.left - sr.left, dy = tr.top - sr.top, sc = tr.width / sr.width;
+  flyer.style.transformOrigin = '0 0';
+  requestAnimationFrame(()=>{
+    flyer.style.transition = 'transform .2s cubic-bezier(.35,.9,.35,1.05)';
+    flyer.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`;
+  });
+
+  setTimeout(()=>{
+    flyer.remove();
+    Game.tray.splice(idx, 0, card);
+    renderTray(idx);
+    updateHUD();
+    checkMatch(card.type);
+  }, 200);
+}
+
+function checkMatch(type){
+  const same = Game.tray.filter(c=>c.type === type);
+  if (same.length >= 3){
+    const victims = same.slice(0,3);
+    victims.forEach(c=>c.tileEl && c.tileEl.classList.add('clearing'));
+    Sound.match(); vibrate([10,30,10]);
+    const tr = trayEl.getBoundingClientRect(), pr = phoneEl.getBoundingClientRect();
+    showFloaty('+1', tr.left - pr.left + tr.width/2, tr.top - pr.top);
+    setTimeout(()=>{
+      Game.tray = Game.tray.filter(c=>!victims.includes(c));
+      victims.forEach(c=>{ c.state = 'gone'; });
+      Game.cleared++;
+      Game.history.length = 0;      // 消除後不可撤回
+      renderTray(); updateHUD();
+      Game.busy = false;
+      checkEnd();
+    }, 250);
+  } else {
+    Game.busy = false;
+    checkEnd();
+  }
+}
+
+function checkEnd(){
+  const left = Game.cards.filter(c=>c.state === 'board' || c.state === 'hold').length;
+  if (left === 0 && Game.tray.length === 0){ onWin(); return; }
+  if (Game.tray.length >= Game.slotMax) onLose();
+}
+
+function postScore(){
+  try{ if (window.parent!==window) window.parent.postMessage({type:'sushi:round-end', score:Game.cards.filter(c=>c.state==='gone').length}, '*'); }catch(e){}
+}
+
+function onWin(){
+  Game.busy = true;
+  postScore();
+  Sound.win(); vibrate([20,40,20,40,60]);
+  document.getElementById('winLevel').textContent = Game.level;
+  document.getElementById('winTime').textContent = Math.round((Date.now()-Game.startTime)/1000)+'s';
+  const last = Game.level >= MAX_LEVEL;
+  document.getElementById('winTip').textContent = last ? '五關全部通關，你是壽司郎達人！' : Game.level === 1 ? '熱身完畢！下一關開始有點挑戰。' : '壽司全部收完，太厲害了！';
+  document.querySelector('#win h2').textContent = last ? '全部通關！' : '過關！';
+  document.getElementById('btnNext').textContent = last ? '從第 1 關再玩' : '下一關';
+  document.getElementById('win').classList.add('show');
+  confetti();
+}
+
+function canRescue(){
+  const T = Game.tools;
+  return T.move > 0 || (T.add > 0 && Game.slotMax < 8) || (T.undo > 0 && Game.history.length > 0);
+}
+function onLose(){
+  Game.busy = true; Game.stuck = true;
+  Sound.fail(); vibrate([30,50,30]);
+  const rescue = canRescue();
+  if (!rescue) postScore();
+  document.getElementById('loseLeft').textContent = Game.cards.filter(c=>c.state!=='gone').length;
+  document.getElementById('loseCleared').textContent = Game.cleared;
+  document.getElementById('loseTip').textContent = rescue ? '還有道具可以用，要繼續嗎？' : '壽司堆太多了，再試一次吧！';
+  document.getElementById('btnContinue').classList.toggle('show', rescue);
+  document.getElementById('lose').classList.add('show');
+}
+
+/* =========================================================
+   道具：移出三個 / 撤回 / 打亂 / 加一格（每關各 1 次）
+   ========================================================= */
+function useTool(key, fn){
+  if (Game.busy && !Game.stuck) return;
+  if (Game.tools[key] <= 0){ toast('這個道具用完了'); return; }
+  if (fn() === false) return;
+  Game.tools[key]--;
+  Game.stuck = false; Game.busy = false;
+  Sound.tool();
+  updateHUD();
+  if (Game.tray.length >= Game.slotMax){ Game.busy = true; setTimeout(onLose, 350); }
+}
+
+document.getElementById('toolMove').addEventListener('click', ()=>useTool('move', ()=>{
+  if (!Game.tray.length){ toast('托盤裡沒有壽司'); return false; }
+  if (Game.hold.length){ toast('移出區還有壽司'); return false; }
+  const out = Game.tray.splice(0, 3);
+  out.forEach(c=>{ c.state = 'hold'; });
+  Game.hold = out;
+  Game.history.length = 0;
+  renderTray(); renderHold();
+  toast('已移出 '+out.length+' 個，點一下可放回托盤');
+}));
+
+document.getElementById('toolUndo').addEventListener('click', ()=>useTool('undo', ()=>{
+  const h = Game.history[Game.history.length-1];
+  if (!h || h.card.state !== 'tray'){ toast('沒有可撤回的步驟'); return false; }
+  Game.history.pop();
+  const c = h.card;
+  Game.tray.splice(Game.tray.indexOf(c), 1);
+  if (h.from === 'hold'){ c.state = 'hold'; Game.hold.splice(Math.min(h.holdIdx, Game.hold.length), 0, c); renderHold(); }
+  else c.state = 'board';
+  renderTray(); refreshBoard();
+  toast('已撤回上一步');
+}));
+
+document.getElementById('toolShuffle').addEventListener('click', ()=>useTool('shuffle', ()=>{
+  const remain = Game.cards.filter(c=>c.state === 'board');
+  if (remain.length < 2){ toast('沒有可打亂的壽司'); return false; }
+  const types = shuffleArr(remain.map(c=>c.type));
+  remain.forEach((c,i)=>{ c.type = types[i]; c.el.innerHTML = TILE(c.type); });
+  refreshBoard();
+  boardEl.animate([{opacity:.3},{opacity:1}], {duration:280});
+  toast('已打亂順序');
+}));
+
+document.getElementById('toolAdd').addEventListener('click', ()=>useTool('add', ()=>{
+  if (Game.slotMax >= 8){ toast('已經加過了'); return false; }
+  Game.slotMax++;
+  renderTray();
+  toast('托盤多了一格！');
+}));
+
+/* =========================================================
+   其他 UI
+   ========================================================= */
+function showFloaty(txt, x, y){
+  const d = document.createElement('div');
+  d.className = 'floaty'; d.textContent = txt;
+  d.style.left = x+'px'; d.style.top = y+'px';
+  flyLayer.appendChild(d);
+  setTimeout(()=>d.remove(), 950);
+}
+function confetti(){
+  const colors = ['#ffd93d','#ff6b6b','#6bcB77','#4d96ff','#ff8ac4','#ffa94d'];
+  const r = phoneEl.getBoundingClientRect();
+  for (let i=0;i<40;i++){
+    const s = document.createElement('div');
+    s.className = 'spark';
+    const size = 5+Math.random()*7;
+    s.style.width = s.style.height = size+'px';
+    s.style.borderRadius = Math.random()>.5?'50%':'2px';
+    s.style.background = colors[rand(colors.length)];
+    s.style.left = (r.width/2)+'px'; s.style.top = (r.height/2)+'px';
+    flyLayer.appendChild(s);
+    const ang = Math.random()*Math.PI*2, dist = 80+Math.random()*160;
+    s.animate([
+      {transform:'translate(-50%,-50%) scale(1)', opacity:1},
+      {transform:`translate(calc(-50% + ${Math.cos(ang)*dist}px), calc(-50% + ${Math.sin(ang)*dist+120}px)) scale(.4) rotate(${Math.random()*720}deg)`, opacity:0}
+    ], {duration:900+Math.random()*600, easing:'cubic-bezier(.2,.7,.4,1)'});
+    setTimeout(()=>s.remove(), 1600);
+  }
+}
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 1400);
+}
+
+const hide = id => document.getElementById(id).classList.remove('show');
+const show = id => document.getElementById(id).classList.add('show');
+document.getElementById('btnStart').addEventListener('click', ()=>{ hide('start'); Sound.toggle(Sound.on); startLevel(1); });
+document.getElementById('btnRetry').addEventListener('click', ()=>{ hide('lose'); if (Game.stuck) postScore(); startLevel(Game.level); });
+document.getElementById('btnContinue').addEventListener('click', ()=>{ hide('lose'); toast('選一個道具救場！'); });
+document.getElementById('btnNext').addEventListener('click', ()=>{ hide('win'); startLevel(Game.level >= MAX_LEVEL ? 1 : Game.level+1); });
+document.getElementById('btnHomeLose').addEventListener('click', ()=>{ hide('lose'); if (Game.stuck) postScore(); show('start'); });
+document.getElementById('btnHomeWin').addEventListener('click', ()=>{ hide('win'); show('start'); });
+document.getElementById('btnRestart').addEventListener('click', ()=>{
+  if (Game.cards.length){ hide('lose'); hide('win'); startLevel(Game.level); toast('本關重新開始'); }
+});
+document.getElementById('btnSound').addEventListener('click', e=>{
+  const on = Sound.toggle(!Sound.on);
+  e.currentTarget.textContent = on?'🔊':'🔇';
+  toast(on?'音效開':'音效關');
+});
+
+/* 舞台尺寸變化時重新置中 */
+let rt;
+const relayout = ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ if (Game.cards.length) layoutBoard(); }, 60); };
+window.addEventListener('resize', relayout);
+/* 切換中 / EN 時，牌面名稱跟著換 */
+let tileLang = document.documentElement.lang;
+window.addEventListener('resize', ()=>{
+  const L = (()=>{ try{ return localStorage.getItem('sushiro_club_lang')||''; }catch(e){ return ''; } })();
+  if (L === tileLang) return; tileLang = L;
+  (Game.cards||[]).forEach(c=>{ if (c.el) c.el.innerHTML = TILE(c.type); });
+  if (typeof refreshBoard === 'function' && Game.cards) refreshBoard();
+  if (typeof renderTray === 'function') renderTray();
+  if (typeof renderHold === 'function') renderHold();
+});
+if (window.ResizeObserver) new ResizeObserver(relayout).observe(stageEl);
+
+document.getElementById('startGoose').innerHTML = TILE('salmon');
+document.getElementById('loseGoose').innerHTML = TILE('unagi');
+document.getElementById('winGoose').innerHTML = TILE('ikura');
+document.addEventListener('gesturestart', e=>e.preventDefault());
+document.addEventListener('contextmenu', e=>e.preventDefault());
+</script>
+</body>
+</html>

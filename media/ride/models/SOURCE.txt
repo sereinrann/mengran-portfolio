@@ -1,0 +1,4 @@
+AnimeGANv2 FacePortrait model
+Source: https://github.com/josephrocca/anime-gan-v2-web
+Original browser demo: https://josephrocca.github.io/anime-gan-v2-web/
+The model runs locally in the browser to stylize the uploaded photo.

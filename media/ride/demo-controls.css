@@ -1,0 +1,6 @@
+.header-actions { display:flex; align-items:center; gap:8px; }
+.demo-reset { min-height:32px; padding:6px 10px; border:1px solid #cbdce9; border-radius:10px; background:#fff; color:#31516e; font:700 12px/1.2 Arial,sans-serif; cursor:pointer; }
+.demo-reset:hover { background:#eaf3ff; }
+.demo-reset:focus-visible, .demo-later:focus-visible { outline:3px solid #6aa5ef; outline-offset:2px; }
+.demo-later { display:block; width:100%; min-height:38px; margin-top:8px; padding:8px; border:0; border-radius:10px; background:transparent; color:#31516e; font:700 13px/1.3 Arial,sans-serif; cursor:pointer; text-align:center; }
+.demo-later:hover { background:#edf5fc; }
